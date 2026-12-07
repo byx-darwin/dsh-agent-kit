@@ -22,9 +22,13 @@ export interface ConnectOptions<TIn = JsonValue> {
   parse?: (value: JsonValue) => TIn
   onMessage: (frame: TIn, context: MessageContext) => void | Promise<void>
   onError?: (err: unknown, frame: TIn) => void
-  onStateChange?: (state: ConnectionState) => void
+  onStateChange?: (state: ConnectionState, failureReason?: string) => void
   /** 以这些关闭码断开时视为鉴权或配置错误，进入 `failed`。 */
   fatalCloseCodes?: number[]
+  /** Override the service's slow retry policy for fatal failures on this connection. */
+  retryFatal?: boolean
+  /** Optional tighter limit for this connection's inbound frames. */
+  maxPayloadBytes?: number
   /** 同时执行的 `onMessage` 上限，默认 1（按到达顺序串行）。 */
   concurrency?: number
   traceId?: string
@@ -105,6 +109,9 @@ export class AgentWsConnection<TIn = JsonValue> {
     this.concurrency = concurrency
     this.fatalCloseCodes = new Set(options.fatalCloseCodes ?? [])
     if (typeof options.onMessage !== 'function') throw new WsError('invalid_options', 'onMessage is required')
+    if (options.maxPayloadBytes !== undefined && (!Number.isSafeInteger(options.maxPayloadBytes) || options.maxPayloadBytes < 1)) {
+      throw new WsError('invalid_options', 'maxPayloadBytes must be a positive integer')
+    }
   }
 
   get state(): ConnectionState {
@@ -208,6 +215,11 @@ export class AgentWsConnection<TIn = JsonValue> {
     return this.closePromise
   }
 
+  /** Drop the current socket and let the usual backoff open a fresh one. */
+  reconnect(): void {
+    if (this._state === 'open') this.ws?.terminate()
+  }
+
   private setState(state: ConnectionState): void {
     if (this._state === state) return
     this._state = state
@@ -217,7 +229,7 @@ export class AgentWsConnection<TIn = JsonValue> {
     }
     this.hooks.onStateChange(this)
     try {
-      this.options.onStateChange?.(state)
+      this.options.onStateChange?.(state, this.failureReason)
     } catch (e) {
       this.hooks.logger.warn('onStateChange threw', { error: redactValue(e), traceId: this.options.traceId })
     }
@@ -250,7 +262,7 @@ export class AgentWsConnection<TIn = JsonValue> {
       ws = new WebSocket(this.url, {
         headers,
         followRedirects: false,
-        maxPayload: this.config.maxPayloadBytes,
+        maxPayload: Math.min(this.options.maxPayloadBytes ?? this.config.maxPayloadBytes, this.config.maxPayloadBytes),
         handshakeTimeout: this.config.readTimeoutMs,
         perMessageDeflate: false,
       })
@@ -320,6 +332,7 @@ export class AgentWsConnection<TIn = JsonValue> {
   }
 
   private onFrame(ws: WebSocket, data: RawData, isBinary: boolean): void {
+    if (this.ws !== ws) return
     this.touch(ws)
     const buf = Array.isArray(data) ? Buffer.concat(data) : Buffer.from(data as ArrayBuffer)
     if (isBinary) {
@@ -415,7 +428,7 @@ export class AgentWsConnection<TIn = JsonValue> {
     this.setState('failed')
     this.hooks.logger.error('websocket failed', { reason, traceId: this.options.traceId })
     this.hooks.onFailed(this, reason)
-    if (this.config.fatalRetryDelayMs > 0) {
+    if (this.options.retryFatal !== false && this.config.fatalRetryDelayMs > 0) {
       this.reconnectTimer = setTimeout(() => {
         this.reconnectTimer = undefined
         if (this._state !== 'failed') return

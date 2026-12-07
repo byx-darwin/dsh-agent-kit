@@ -39,6 +39,8 @@ interface RunOptionsBase {
   timeoutMs?: number
   signal?: AbortSignal
   traceId?: string
+  /** Keep provider error text out of Kit logs and errors for sensitive tasks. */
+  redactProviderErrors?: boolean
   onEvent?: (event: AgentTaskEvent) => void
   /** Called once with actual provider usage, before output validation. */
   onUsage?: (usage: AgentTaskUsage) => void
@@ -249,11 +251,14 @@ export class AgentTasksService extends KitService<AgentTasksCounters> {
             abortedCode() === 'timeout' ? new AgentTaskError('timeout', `task timed out after ${timeoutMs}ms`) : new AgentTaskError('aborted', 'task aborted'),
           )
         } finally {
-          await run.dispose().catch((e: unknown) => this.logger.warn('failed to dispose subagent run', { traceId, taskId, error: e }))
+          await run.dispose().catch((e: unknown) => this.logger.warn('failed to dispose subagent run', {
+            traceId, taskId, ...(options.redactProviderErrors ? {} : { error: e }),
+          }))
         }
       } catch (e) {
-        if (e instanceof AgentTaskError) return fail(e)
+        if (e instanceof AgentTaskError && !options.redactProviderErrors) return fail(e)
         if (signal.aborted) return fail(new AgentTaskError(abortedCode(), 'task aborted'))
+        if (options.redactProviderErrors) return fail(new AgentTaskError('provider_failed', 'provider execution failed', { retryable: true }))
         return fail(new AgentTaskError('provider_failed', `provider failed: ${(e as Error)?.message ?? String(e)}`, { retryable: true, cause: e }))
       }
 
@@ -269,9 +274,11 @@ export class AgentTasksService extends KitService<AgentTasksCounters> {
         const cls = classifyDiagnostic(result.diagnostic)
         if (cls.auth) this.markFailed(`provider ${options.provider} authentication failed`)
         return fail(
-          new AgentTaskError('provider_failed', `provider stopped with ${result.stopReason}${result.diagnostic ? `: ${redact(result.diagnostic, 500)}` : ''}`, {
+          new AgentTaskError('provider_failed', options.redactProviderErrors
+            ? 'provider execution failed'
+            : `provider stopped with ${result.stopReason}${result.diagnostic ? `: ${redact(result.diagnostic, 500)}` : ''}`, {
             retryable: cls.retryable,
-            details: { stopReason: result.stopReason },
+            ...(options.redactProviderErrors ? {} : { details: { stopReason: result.stopReason } }),
           }),
         )
       }

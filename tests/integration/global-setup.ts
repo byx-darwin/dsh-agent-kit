@@ -7,13 +7,19 @@ import { fileURLToPath } from 'node:url'
 export default function setup() {
   const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
   execFileSync(process.execPath, [join(root, 'node_modules/typescript/bin/tsc'), '-p', join(root, 'tsconfig.build.json')], { stdio: 'inherit' })
-  const link = join(root, 'node_modules/@baoyx/dsh-agent-kit')
+  linkPackage(root, 'dsh-agent-kit', root)
+  const worker = join(root, 'examples/ncgo-agent-worker')
+  execFileSync(process.execPath, [join(root, 'node_modules/typescript/bin/tsc'), '-p', join(worker, 'tsconfig.json')], { stdio: 'inherit' })
+  linkPackage(root, 'dsh-agent-kit-ncgo-example', worker)
+}
+
+function linkPackage(root: string, name: string, target: string) {
+  const link = join(root, 'node_modules/@baoyx', name)
   mkdirSync(dirname(link), { recursive: true })
   if (!existsSync(link) && !isSymlink(link)) {
     // Windows 的目录 symlink 需要开发者模式/管理员权限；junction 不需要，
     // 但要求目标是绝对路径（相对路径的 junction 行为不可靠）。
-    if (process.platform === 'win32') symlinkSync(root, link, 'junction')
-    else symlinkSync('../..', link, 'dir')
+    symlinkSync(target, link, process.platform === 'win32' ? 'junction' : 'dir')
   }
 }
 

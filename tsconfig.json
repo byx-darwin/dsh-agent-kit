@@ -15,7 +15,11 @@
     "skipLibCheck": true,
     "isolatedModules": true,
     "verbatimModuleSyntax": true,
-    "forceConsistentCasingInFileNames": true
+    "forceConsistentCasingInFileNames": true,
+    "paths": {
+      "@baoyx/dsh-agent-kit": ["./src/index.ts"],
+      "@baoyx/dsh-agent-kit/*": ["./src/*/index.ts"]
+    }
   },
-  "include": ["src", "tests", "vitest.config.ts", "vitest.e2e.config.ts"]
+  "include": ["src", "tests", "examples/ncgo-agent-worker/src", "vitest.config.ts", "vitest.e2e.config.ts"]
 }

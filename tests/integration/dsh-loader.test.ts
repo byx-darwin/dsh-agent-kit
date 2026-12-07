@@ -4,6 +4,7 @@ import { join, resolve } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { Service, type Context } from '@deepseek-ai/cordis'
 import { boot, loadOverlayPatches } from '@deepseek-ai/dsh-app-boot'
+import { loadManifestEntries } from '../../admin/src/admin/manifest.js'
 import { createFakeDws } from '../../src/testing/fake-dws.js'
 import { FakeSubagentProvider } from '../../src/testing/fake-subagent.js'
 import { createJevMock } from '../../src/testing/jev-mock.js'
@@ -13,6 +14,7 @@ import { until } from '../helpers.js'
 // 在真实 dsh loader 中加载本包 bundle 的 patch.yml（通过 node_modules/@baoyx/dsh-agent-kit 软链指向已构建的 lib/）。
 const ROOT = resolve(import.meta.dirname, '../..')
 const BUNDLE_PATCHES = loadOverlayPatches('agent-kit-test', join(ROOT, 'patch.yml'))
+const NCGO_PATCHES = loadOverlayPatches('agent-kit-test', join(ROOT, 'examples/ncgo-agent-worker/patch.yml'))
 
 type Patch = Record<string, unknown>
 
@@ -48,7 +50,7 @@ async function start(profilePatches: Patch[]) {
   mkdirSync(join(ROOT, '.tmp'), { recursive: true })
   writeFileSync(configPath, '[]\n')
   try {
-    ctx = await boot('agent-kit-test', configPath, [...BUNDLE_PATCHES, ...(profilePatches as never[])])
+    ctx = await boot('agent-kit-test', configPath, [...structuredClone(BUNDLE_PATCHES), ...(profilePatches as never[])])
   } finally {
     rmSync(configPath, { force: true })
   }
@@ -103,6 +105,28 @@ describe('bundle patch.yml in a real dsh loader', () => {
     expect(c.get('agentWs')).toBeDefined()
     expect(c.get('dingtalk')).toBeUndefined()
     expect(c.get('jev')).toBeUndefined()
+  })
+
+  it('discovers the ncgo settings while disabled and loads the example by its package name', async () => {
+    const config = { url: `${server.url}/api/v1/agent/stream`, provider: 'fake' }
+    const manifest = await loadManifestEntries({
+      dir: ROOT, name: 'test', patchFile: join(tmp, 'cordis.patch.yml'), patchReload: 'startup', hasKit: true,
+      bundles: ['@baoyx/dsh-agent-kit', '@baoyx/dsh-agent-kit-ncgo-example'],
+    })
+    expect(manifest.errors).toEqual([])
+    expect(manifest.entries).toMatchObject([{ id: 'ncgo-agent-worker', service: 'ncgoAgentWorker' }])
+    process.env.NCGO_AGENT_TOKEN = 'loader-test-token'
+    const c = await start([
+      ...NCGO_PATCHES as Patch[],
+      { insert: [{ id: 'subagents', name: '@deepseek-ai/dsh-subagent' }] },
+      enable('ws', {}),
+      enable('agent-tasks', { workspaceDir: join(tmp, 'tasks') }),
+      { id: 'ncgo-agent-worker', disabled: false, config },
+    ])
+    await c.plugin(FakeWorkingDirectory as never, {} as never)
+    await until(() => server.received.some((frame) => (frame as { kind: string }).kind === 'heartbeat'))
+    expect(c.get('ncgoAgentWorker')).toBeDefined()
+    expect(server.handshakes[0]?.['x-agent-token']).toBe('loader-test-token')
   })
 
   it('does not start a service whose config is invalid', async () => {

@@ -67,6 +67,8 @@
 
 本包不包含任何业务协议、事件类型、提示词或分类体系，也不保存可靠事件状态；投递可靠性由对端系统负责。一条上游连接只应部署一个实例。
 
+[`ncgo Agent Worker`](examples/ncgo-agent-worker/README.md) 是独立的接入示例。它通过 ncgo admin 的事件 WebSocket 领取任务，调用只读 Agent，并把结构化结果回传给 Authority。
+
 ## 环境要求
 
 - Node.js `^22.19` 或 `>=24`

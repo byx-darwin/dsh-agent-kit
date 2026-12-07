@@ -4,7 +4,8 @@
   "compilerOptions": {
     "rootDir": "src",
     "outDir": "lib",
-    "sourceMap": false
+    "sourceMap": false,
+    "paths": {}
   },
   "include": ["src"],
   "exclude": ["src/client"]

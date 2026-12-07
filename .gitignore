@@ -5,3 +5,4 @@ coverage/
 *.tgz
 .superpowers/
 /admin/lib/
+/examples/ncgo-agent-worker/lib/

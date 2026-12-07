@@ -15,6 +15,7 @@ export interface AgentWsHandle {
   readonly state: ConnectionState
   whenOpen(options?: { signal?: AbortSignal }): Promise<void>
   send(frame: unknown): Promise<void>
+  reconnect(): void
   close(): Promise<void>
 }
 
@@ -59,6 +60,7 @@ export class AgentWsService extends KitService<AgentWsCounters> {
       },
       whenOpen: (opts) => conn.whenOpen(opts),
       send: (frame) => conn.send(frame),
+      reconnect: () => conn.reconnect(),
       close: () => conn.close(1000),
     }
   }

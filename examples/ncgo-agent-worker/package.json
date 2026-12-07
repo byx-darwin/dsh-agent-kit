@@ -1,0 +1,25 @@
+{
+  "name": "@baoyx/dsh-agent-kit-ncgo-example",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": ["lib", "patch.yml", "README.md"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "@baoyx/dsh-agent-kit": "^0.3.0",
+    "@deepseek-ai/cordis": "4.0.2 || 4.0.4 || 4.0.5",
+    "@deepseek-ai/schemastery": "^3.18.2"
+  },
+  "dsh": {
+    "bundle": { "patch": "./patch.yml" },
+    "agentKit": { "entries": ["./lib/agent-kit-entry.js"] }
+  }
+}

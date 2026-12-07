@@ -1,0 +1,4 @@
+- insert:
+    - id: ncgo-agent-worker
+      name: '@baoyx/dsh-agent-kit-ncgo-example'
+      disabled: true

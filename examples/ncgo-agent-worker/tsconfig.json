@@ -1,0 +1,13 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "lib",
+    "sourceMap": false,
+    "paths": {
+      "@baoyx/dsh-agent-kit": ["../../lib/index.d.ts"],
+      "@baoyx/dsh-agent-kit/*": ["../../lib/*/index.d.ts"]
+    }
+  },
+  "include": ["src"]
+}
