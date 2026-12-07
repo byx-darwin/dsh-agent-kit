@@ -1,0 +1,41 @@
+{
+  "session_id": "C01-A-01",
+  "participant": "operator-01",
+  "participant_role": "user",
+  "case_id": "C01",
+  "path": "A-usual",
+  "mode": "facilitated_practice",
+  "status": "awaiting_operator_readings",
+  "previously_seen_answer": true,
+  "input_scope": "already located and sanitized C01 evidence; original collection, location and redaction excluded",
+  "clock_source": "operator stopwatch or self-recorded start/stop",
+  "human_phase_start": null,
+  "human_phase_end": null,
+  "parts": [
+    {
+      "id": "prep-01",
+      "phase": "evidence_preparation",
+      "materials": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "task": "Read evidence records and submit each reference, its time and one observed fact, marking unknowns",
+      "status": "instructions_provided",
+      "wall_seconds": null,
+      "idle_wait_seconds": null,
+      "interruption_seconds": null,
+      "active_seconds": null,
+      "results": null
+    }
+  ],
+  "additional_assistance_active_seconds": null,
+  "notes": [
+    "Basic procedural guidance is recorded; no case conclusions supplied in this step",
+    "Pause the stopwatch when submitting a segment; chat waiting is not active work",
+    "Times remain unknown until the operator reports them",
+    "This case has been seen before; results are practice timings, not an unbiased estimate of product savings"
+  ]
+}

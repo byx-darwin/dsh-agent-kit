@@ -1,0 +1,167 @@
+{
+  "status": "planning_estimate_not_human_measurement",
+  "units": "minutes",
+  "rows": [
+    {
+      "task": "定位现有材料与范围",
+      "manual": [
+        4,
+        8
+      ],
+      "assisted": [
+        4,
+        8
+      ],
+      "savings": [
+        0,
+        0
+      ],
+      "evidence": "来源位置已由研究者定位；本次未测新用户定位耗时"
+    },
+    {
+      "task": "选择事发期源码和部署对应",
+      "manual": [
+        3,
+        6
+      ],
+      "assisted": [
+        3,
+        6
+      ],
+      "savings": [
+        0,
+        0
+      ],
+      "evidence": "历史源码已指定，远端部署SHA仍未知"
+    },
+    {
+      "task": "选择脱敏字段并复核",
+      "manual": [
+        5,
+        10
+      ],
+      "assisted": [
+        5,
+        10
+      ],
+      "savings": [
+        0,
+        0
+      ],
+      "evidence": "安全字段和身份代称由研究者选取，仍需人工复核"
+    },
+    {
+      "task": "提取记录并规范时间顺序",
+      "manual": [
+        3,
+        5
+      ],
+      "assisted": [
+        1,
+        2
+      ],
+      "savings": [
+        2,
+        3
+      ],
+      "evidence": "已有五份结构化记录，时间计算已离线核对"
+    },
+    {
+      "task": "字段集合及大小和计数核对",
+      "manual": [
+        4,
+        7
+      ],
+      "assisted": [
+        2,
+        3
+      ],
+      "savings": [
+        2,
+        4
+      ],
+      "evidence": "已回放字段差集、12310/65536、32/253及响应计数"
+    },
+    {
+      "task": "来源指纹与证据索引",
+      "manual": [
+        2,
+        3
+      ],
+      "assisted": [
+        1,
+        2
+      ],
+      "savings": [
+        1,
+        1
+      ],
+      "evidence": "已核对五份来源指纹和四份冻结输入"
+    },
+    {
+      "task": "解释业务语义与未知",
+      "manual": [
+        4,
+        8
+      ],
+      "assisted": [
+        4,
+        8
+      ],
+      "savings": [
+        0,
+        0
+      ],
+      "evidence": "代码执行顺序、部署条件、入库与恢复范围仍需判断"
+    },
+    {
+      "task": "最终复核与采用决定",
+      "manual": [
+        2,
+        4
+      ],
+      "assisted": [
+        2,
+        4
+      ],
+      "savings": [
+        0,
+        0
+      ],
+      "evidence": "工具结果与最终诊断不能互相替代"
+    }
+  ],
+  "manual_total": [
+    27,
+    51
+  ],
+  "assisted_total": [
+    22,
+    43
+  ],
+  "paired_scenario_savings": [
+    5,
+    8
+  ],
+  "additional_first_setup": [
+    10,
+    20
+  ],
+  "first_case_net_savings": [
+    -15,
+    -2
+  ],
+  "repeat_count_to_recover_setup": [
+    2,
+    4
+  ],
+  "assumptions": [
+    "same event structure and contract mapping reused",
+    "timed machine operations do not determine these human-time inputs",
+    "assisted ranges include operator invocation and review",
+    "case discovery, version selection, redaction and semantic judgment get zero assumed saving",
+    "pair fast baseline with fast assisted and slow baseline with slow assisted; no probabilistic interval claimed",
+    "changed schema or runtime requires new mapping/review costs",
+    "no real user active-time observations collected"
+  ]
+}

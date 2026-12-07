@@ -1,0 +1,25 @@
+{
+  "t_seconds": 0,
+  "service": {
+    "process": "PROCESS-A",
+    "active": true,
+    "restart_count": 0
+  },
+  "hostname_lookup_exit": 2,
+  "sudo_exit": 0,
+  "sudo_warning": "unable to resolve host HOST-A",
+  "pending_outbox_rows": 253,
+  "selected_batch_count": 32,
+  "selected_batch_bytes": 12310,
+  "observed_observation_keys": [
+    "attempted_at",
+    "collection",
+    "exit_ip",
+    "line_index",
+    "observation_id",
+    "probe_id",
+    "provider",
+    "status",
+    "ttl_seconds"
+  ]
+}

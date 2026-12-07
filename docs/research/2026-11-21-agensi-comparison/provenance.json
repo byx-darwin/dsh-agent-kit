@@ -1,0 +1,42 @@
+{
+  "incident_date": "2026-11-20",
+  "environment": "preproduction",
+  "case_sha256": "00672fb0f71455a91886c03b76239771afc0c48255ee231ab21b24a2e96967e4",
+  "producer_revision": "65dd4465",
+  "receiver_source_revision": "fefbd33bfcf1dbba690a7cc1d41aacf2abdf8ce7",
+  "receiver_deployed_revision": "not recorded",
+  "transformations": [
+    "host/address/device/process identifiers omitted or replaced",
+    "timestamps shifted to relative seconds preserving intervals",
+    "selected technical values and counts retained",
+    "DTO JSON tags extracted as complete field list",
+    "no raw credentials or full business payload included"
+  ],
+  "source_digests": [
+    {
+      "source_kind": "risk-hostname-followup/before.json",
+      "sha256": "2ade2ec5d906ecd54a9f33be3737e3c5a608cd910f436dd90f8281925e32836b"
+    },
+    {
+      "source_kind": "risk-hostname-followup/hostname-fixed.json",
+      "sha256": "3d85a92426ca9cec8708ec13f0c0c2092429b9d996ede865c0c8e90285104a9c"
+    },
+    {
+      "source_kind": "risk-hostname-followup/risk-replay.json",
+      "sha256": "52c411374840cf5ae932d81825c8cdf490a87809b228fadabd342f66ef8e6ade"
+    },
+    {
+      "source_kind": "risk-hostname-followup/after.json",
+      "sha256": "d2f9b0b9e4d94f3af525c9748dfbf2e17335c06cb12667e561199c410ca2ab09"
+    },
+    {
+      "source_kind": "risk-hostname-followup/report.json",
+      "sha256": "fe161cf6a5d62b1123dcabefa14561949dfcc46c7301be41d0039210bd350e84"
+    },
+    {
+      "source_kind": "continue-1205/acceptance-report.json",
+      "sha256": "05c379751b2c04b73d4fc687ebf17c595dae80410e051e2f4d4d51782ddeeddd"
+    }
+  ],
+  "researcher_preparation": "source selection and sanitization done manually; author knew historical conclusion; diagnostic contexts received only case evidence"
+}

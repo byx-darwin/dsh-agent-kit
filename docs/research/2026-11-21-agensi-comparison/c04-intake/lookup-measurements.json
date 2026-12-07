@@ -1,0 +1,155 @@
+{
+  "scope": "read-only historical archive ID lookup, no end-to-end collection",
+  "archive_prefix_lines": 1850,
+  "archive_prefix_bytes": 6453788,
+  "archive_prefix_sha256": "a94f33ab10ffeb0203abc8d8d3eadb488ff928c333ad4cde66454c4d3da9a115",
+  "executed_command_outputs_scanned": 107,
+  "candidate_status": [
+    {
+      "candidate": "native_label",
+      "exact_id_lines": [
+        {
+          "archive_line": 1552,
+          "kind": "postgresql_query_projection"
+        },
+        {
+          "archive_line": 1678,
+          "kind": "postgresql_query_projection"
+        }
+      ]
+    },
+    {
+      "candidate": "simulated_provider_label",
+      "exact_id_lines": [
+        {
+          "archive_line": 1552,
+          "kind": "postgresql_query_projection"
+        }
+      ]
+    }
+  ],
+  "matched_rows": [
+    {
+      "seen_at": "2026-11-07T02:32:20.425Z",
+      "status": "failed",
+      "acked": true,
+      "error": "task_deadline",
+      "retries": 1,
+      "willRetry": true,
+      "complete": false,
+      "result_present": false
+    },
+    {
+      "seen_at": "2026-11-07T02:35:34.902Z",
+      "status": "failed",
+      "acked": true,
+      "error": "task_deadline",
+      "retries": 1,
+      "willRetry": true,
+      "complete": false,
+      "result_present": false
+    }
+  ],
+  "tools": {
+    "jq": "jq-1.7.1-apple",
+    "rg": "ripgrep 15.2.0 (rev e89fff89ac)"
+  },
+  "operators": {
+    "setup_and_coverage_review": "Codex Agent",
+    "lookup_metric": "local command elapsed milliseconds",
+    "human_timing_measured": false
+  },
+  "benchmark": {
+    "pairs": [
+      {
+        "pair": 1,
+        "execution_order": [
+          "full_jq",
+          "rg_then_jq"
+        ],
+        "ms": {
+          "full_jq": 39.86,
+          "rg_then_jq": 37.486
+        }
+      },
+      {
+        "pair": 2,
+        "execution_order": [
+          "rg_then_jq",
+          "full_jq"
+        ],
+        "ms": {
+          "rg_then_jq": 35.678,
+          "full_jq": 39.112
+        }
+      },
+      {
+        "pair": 3,
+        "execution_order": [
+          "full_jq",
+          "rg_then_jq"
+        ],
+        "ms": {
+          "full_jq": 39.945,
+          "rg_then_jq": 38.206
+        }
+      },
+      {
+        "pair": 4,
+        "execution_order": [
+          "rg_then_jq",
+          "full_jq"
+        ],
+        "ms": {
+          "rg_then_jq": 34.292,
+          "full_jq": 39.07
+        }
+      },
+      {
+        "pair": 5,
+        "execution_order": [
+          "full_jq",
+          "rg_then_jq"
+        ],
+        "ms": {
+          "full_jq": 40.515,
+          "rg_then_jq": 34.112
+        }
+      },
+      {
+        "pair": 6,
+        "execution_order": [
+          "rg_then_jq",
+          "full_jq"
+        ],
+        "ms": {
+          "rg_then_jq": 35.047,
+          "full_jq": 39.729
+        }
+      },
+      {
+        "pair": 7,
+        "execution_order": [
+          "full_jq",
+          "rg_then_jq"
+        ],
+        "ms": {
+          "full_jq": 39.533,
+          "rg_then_jq": 34.238
+        }
+      }
+    ],
+    "median_ms": {
+      "full_jq": 39.729,
+      "rg_then_jq": 35.047
+    },
+    "median_paired_saving_ms": 4.682,
+    "setup_excluded": [
+      "finding the task ID",
+      "locating sources",
+      "reading archive prefix into memory",
+      "reviewing evidence",
+      "writing handoff"
+    ]
+  }
+}

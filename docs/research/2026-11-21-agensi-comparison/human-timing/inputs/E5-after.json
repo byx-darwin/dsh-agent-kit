@@ -1,0 +1,11 @@
+{
+  "t_seconds": 605.026,
+  "hostname_lookup": "resolved",
+  "sudo_stderr_empty": true,
+  "service": {
+    "process": "PROCESS-A",
+    "active": true,
+    "restart_count": 0
+  },
+  "pending_outbox_rows": 253
+}

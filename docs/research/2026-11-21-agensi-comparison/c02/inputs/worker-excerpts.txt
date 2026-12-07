@@ -1,0 +1,6 @@
+[Worker implementation, selected behavior]
+Sends ack for the event ID and waits for accepted before entering the provider path.
+Can produce kind="failed", error_message="task_deadline", retryable=true when remaining task
+budget is exhausted, or map a provider timeout to task_deadline. The same code is used
+for multiple conditions. A successful provider result follows kind="result" with result_json.
+The Worker sends its response using the event ID and waits for a receipt.

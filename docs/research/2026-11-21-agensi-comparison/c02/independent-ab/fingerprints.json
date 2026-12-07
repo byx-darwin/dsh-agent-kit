@@ -1,0 +1,23 @@
+{
+  "preserved_artifacts_sha256": {
+    "draft-a.md": "f6873c605cbd3216a70afa3c80d11bd7a74d9971e5f8c380e94a5aa71239fd24",
+    "draft-b.md": "250f19a5c8f258bdee1fb6bd8abdd6b8432e9328582c61f6ebd454170ed95600",
+    "instructions.md": "6706830d3ce79607e70bc449f8754f6858be7a36917dfbe85271d9c38a69965c",
+    "method-a.md": "396fdd611f7fc6e72614064855dc4067304c228bb7f08b053c3a2d3335ea9ec8",
+    "method-b.md": "b8c9e01562b13ea1b45374c053f6773e007457fd82a74d3c5a13a6158e4bc4ff",
+    "run-a.md": "d93bc450c702a5361f403743a14052a468d747465833abd9c1a6a4d57ed82230",
+    "run-b.md": "f7643cf333934e7e17221e63e739f01218c46f3bd783d3fef1cdf2d6d6bc18ed",
+    "timing-a.json": "78a406b175e12605620fafde3c7f29656f71d12d969e9112660d09bbda84e31f",
+    "timing-b.json": "7e10d92c9d900a49c90ccda52efdbbc8d497ab8667ba096e49355cc064066534"
+  },
+  "shared_inputs_sha256": {
+    "SHA256SUMS": "267b14b2d9af8e9207ff3eb236c34606a9a5cc119f0fb271db85a1d89f28f984",
+    "inputs/authority-excerpts.txt": "a18aed43add3515fec4842f5744d27698739a4f3f0fbd6081835b4fc81b9e188",
+    "inputs/db-row.json": "129ff3723be6f632eaa253699e6ef98ec857d3ad79ea941990e581c75dd98016",
+    "inputs/run-output.txt": "8413672da67045461f113195490a53784abc3505a9d5c2a4a17e70dc37769dc3",
+    "inputs/runner-excerpts.txt": "33210af9c4416954b3e8cd78a9646ae8489fb716014ff6a63353ad1d196d4c36",
+    "inputs/worker-excerpts.txt": "761e01469657984d4f382ded7fa89fbf7a5683c86cb17bff8f76c60bb8735683",
+    "provenance.md": "ef36d7f7c9d70deb5b2ad814e0d6930527854b79619fea76ac806a5acc508019",
+    "task.md": "6706830d3ce79607e70bc449f8754f6858be7a36917dfbe85271d9c38a69965c"
+  }
+}

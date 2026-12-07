@@ -1,0 +1,40 @@
+{
+  "rubric_max": 20,
+  "review_type": "independent label-hidden model review plus author evidence check",
+  "runs": [
+    {
+      "file": "run-04.md",
+      "method": "workflow",
+      "score": 20,
+      "blind_label": "A"
+    },
+    {
+      "file": "run-03.md",
+      "method": "generic",
+      "score": 20,
+      "blind_label": "B"
+    },
+    {
+      "file": "run-01.md",
+      "method": "generic",
+      "score": 20,
+      "blind_label": "C"
+    },
+    {
+      "file": "run-02.md",
+      "method": "workflow",
+      "score": 20,
+      "blind_label": "D"
+    }
+  ],
+  "additional_penalties": 0,
+  "finding": "No unique confirmed core fault found by the workflow group in this single curated case",
+  "limitations": [
+    "single incident",
+    "researcher-curated evidence and known retrospective conclusion",
+    "model grader and ceiling effect",
+    "no measured user preparation time or token cost",
+    "adjacent HTTP/outbox protocol",
+    "workflow prompt prototype, not delivered software"
+  ]
+}

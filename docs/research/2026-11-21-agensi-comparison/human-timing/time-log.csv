@@ -1,0 +1,9 @@
+participant,path,case,phase,wall_seconds,idle_wait_seconds,interruption_seconds,active_seconds,assistance_seconds_not_already_counted,notes
+operator-01,A-usual,C01,initial_setup,,,,,,C01-A-01; guided practice; prior answer exposure; awaiting actual operator readings
+operator-01,A-usual,C01,evidence_preparation,,,,,,C01-A-01; guided practice; prior answer exposure; awaiting actual operator readings
+operator-01,A-usual,C01,deterministic_checks,,,,,,C01-A-01; guided practice; prior answer exposure; awaiting actual operator readings
+operator-01,A-usual,C01,review,,,,,,C01-A-01; guided practice; prior answer exposure; awaiting actual operator readings
+,B-guided,C01,initial_setup,,,,,,
+,B-guided,C01,evidence_preparation,,,,,,
+,B-guided,C01,deterministic_checks,,,,,,
+,B-guided,C01,review,,,,,,

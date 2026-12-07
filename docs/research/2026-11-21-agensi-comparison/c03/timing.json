@@ -1,0 +1,25 @@
+{
+  "case_id": "C03",
+  "operator": "Codex Agent",
+  "human_time_measured": false,
+  "source_scope": "existing offline historical integration artifacts",
+  "units": "ms",
+  "phases": {
+    "find": {
+      "start_epoch_ms": 1795255268589,
+      "end_epoch_ms": 1795255371428,
+      "duration_ms": 102839
+    },
+    "chain": {
+      "start_epoch_ms": 1795255371428,
+      "end_epoch_ms": 1795255452060,
+      "duration_ms": 80632
+    },
+    "handoff": {
+      "start_epoch_ms": 1795255452060,
+      "end_epoch_ms": 1795255504154,
+      "duration_ms": 52094
+    }
+  },
+  "total_ms": 235565
+}

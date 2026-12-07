@@ -1,0 +1,75 @@
+{
+  "case_id": "C03",
+  "task_alias": "TASK-C03",
+  "environment": "isolated local ncgo integration environment, native Claude Code worker configuration, synthetic business input",
+  "historical_run": {
+    "command_started_at": "2026-11-07T10:30:31.552+08:00",
+    "command_completed_at": "2026-11-07T10:32:20.424+08:00",
+    "tool_command_duration_seconds": "102.9504015",
+    "invocation_exit_code": 1,
+    "database_generation": "REBUILT-01",
+    "database_recreated_by_runner": true
+  },
+  "admin_bff": {
+    "source_kind": "historical publishing script and pinned BFF route",
+    "attempted_publish": {
+      "method": "POST",
+      "path": "/internal/v1/agent-events",
+      "event_id": "TASK-C03",
+      "event_type": "agent_task",
+      "reply_required": true
+    },
+    "publish_http_receipt": null,
+    "per_event_admin_log": null,
+    "ui_record": null
+  },
+  "worker": {
+    "source_kind": "saved views of native-worker.log and historical script configuration",
+    "configuration_timeout_ms": 90000,
+    "observations": [
+      {
+        "read_at": "2026-11-07T10:30:48.557+08:00",
+        "log_marker": "WORKER_READY",
+        "task_id_in_log": null,
+        "archive_line": 1475
+      },
+      {
+        "read_at": "2026-11-07T10:31:40.858+08:00",
+        "log_marker": "WORKER_READY",
+        "task_id_in_log": null,
+        "archive_line": 1518
+      }
+    ],
+    "per_event_trace": null
+  },
+  "postgresql": {
+    "source_kind": "archived real query output, id replaced with alias",
+    "rows": [
+      {
+        "id": "TASK-C03",
+        "status": "failed",
+        "result": null,
+        "acked": true,
+        "complete": false,
+        "error": "task_deadline",
+        "retries": 1,
+        "willRetry": true
+      }
+    ],
+    "willRetry_projection": "next_retry_at < infinity",
+    "query_timestamps_not_projected": [
+      "created_at",
+      "acked_at",
+      "completed_at",
+      "next_retry_at"
+    ]
+  },
+  "provenance": {
+    "1394": "401b776921dd74a5609e94ff5c3f8df162edf6d0f5019813bf52b5205921dbd7",
+    "1446": "837a0bb9e6da47d07f7a895dbcf6a3996800070c0eb93f00637342eeafbb91fd",
+    "1475": "a9cb3ac662ddabc6e2998dc2767e303179b5fec0d2a1d457bbcf7c81a4b2b534",
+    "1518": "eeec10761edd0fd77d83ce24f758d4b0975f9bdae1232fbf8c83a07f7c92c69a",
+    "1552": "db2d65cb1f0bab4e9f15f16bf56250f38191144b808a3f48e4f5ae9b7d168dc9",
+    "1678": "31b6e9a927d6b9dc71d8cb335a9c41d465c5663a532187f6b9c50c929b12c960"
+  }
+}

@@ -1,0 +1,5 @@
+Real dsh 0.2.1-rc.2 Profile connected
+
+[Tool record metadata]
+exit_code=1
+command_duration_seconds=124.830819208

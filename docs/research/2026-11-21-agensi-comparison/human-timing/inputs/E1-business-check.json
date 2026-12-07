@@ -1,0 +1,12 @@
+{
+  "relative_record_time_seconds": -12406.221,
+  "registered": true,
+  "heartbeat_advanced": true,
+  "mapping_matches": true,
+  "exit_echo": {
+    "passed": 253,
+    "total": 253,
+    "duplicates": false
+  },
+  "authenticated_readiness": "ready"
+}

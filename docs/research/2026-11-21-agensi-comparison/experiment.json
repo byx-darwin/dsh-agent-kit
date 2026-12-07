@@ -1,0 +1,66 @@
+{
+  "case": "case.md",
+  "common_task": "common-task.md",
+  "workflow": "workflow.md",
+  "rubric": "rubric.md",
+  "runs": [
+    {
+      "file": "run-01.md",
+      "method": "generic",
+      "repetition": 1,
+      "characters": 1217,
+      "sha256": "3e23d742250f0902c1e43d290b3f67130cced8f5465a05e0566e4751cb11a1cd"
+    },
+    {
+      "file": "run-02.md",
+      "method": "workflow",
+      "repetition": 1,
+      "characters": 1377,
+      "sha256": "3316d1d2da282bf11fab0fd935f2024e9f037024f5511d799f18a7613efec17e"
+    },
+    {
+      "file": "run-03.md",
+      "method": "generic",
+      "repetition": 2,
+      "characters": 1290,
+      "sha256": "d47e3d21391f459ce6150b71742f889577d500292ea5d5f359d3d415b1e2b031"
+    },
+    {
+      "file": "run-04.md",
+      "method": "workflow",
+      "repetition": 2,
+      "characters": 1121,
+      "sha256": "2add5e1140e559a689463a8c5cb70432a484aeb1ce09efb2055f4f92d9b6af5a"
+    }
+  ],
+  "blind_mapping": {
+    "A": {
+      "file": "run-04.md",
+      "method": "workflow",
+      "characters": 1121,
+      "sha256": "2add5e1140e559a689463a8c5cb70432a484aeb1ce09efb2055f4f92d9b6af5a"
+    },
+    "B": {
+      "file": "run-03.md",
+      "method": "generic",
+      "characters": 1290,
+      "sha256": "d47e3d21391f459ce6150b71742f889577d500292ea5d5f359d3d415b1e2b031"
+    },
+    "C": {
+      "file": "run-01.md",
+      "method": "generic",
+      "characters": 1217,
+      "sha256": "3e23d742250f0902c1e43d290b3f67130cced8f5465a05e0566e4751cb11a1cd"
+    },
+    "D": {
+      "file": "run-02.md",
+      "method": "workflow",
+      "characters": 1377,
+      "sha256": "3316d1d2da282bf11fab0fd935f2024e9f037024f5511d799f18a7613efec17e"
+    }
+  },
+  "model_setup": "Same inherited model and reasoning configuration, four separate fork-none contexts, no model overrides",
+  "usage_and_model_cost": "not independently recorded",
+  "comparison_scope": "text workflow prompt prototype, not an implemented or published paid skill",
+  "ground_truth_usage": "retrospective report withheld from diagnostic contexts, available for rubric review"
+}

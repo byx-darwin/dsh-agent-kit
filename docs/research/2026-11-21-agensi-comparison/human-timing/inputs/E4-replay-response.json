@@ -1,0 +1,14 @@
+{
+  "t_seconds": 79.374,
+  "http_status": 400,
+  "duration_ms": 528,
+  "request_bytes": 12310,
+  "batch_count": 32,
+  "response": {
+    "code": 10001,
+    "msg": "invalid_reputation_body",
+    "accepted_count": 0,
+    "ignored_count": 0
+  },
+  "operation": "one bounded replay of existing batch; no new supplier collection"
+}

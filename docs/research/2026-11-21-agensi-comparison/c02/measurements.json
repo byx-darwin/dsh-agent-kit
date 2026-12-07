@@ -1,0 +1,113 @@
+{
+  "case_id": "C02",
+  "operator": "Codex Agent",
+  "execution_order": [
+    "A",
+    "B"
+  ],
+  "same_operator": true,
+  "operator_previously_read_case": true,
+  "independent_review": false,
+  "human_time_measured": false,
+  "timer": "wall clock from phase start to result draft; integer milliseconds; includes analysis, tool wait, and rework",
+  "packet": {
+    "selected_source_packaging_ms": 81633,
+    "includes_historical_search": false,
+    "included_in_path_totals": false
+  },
+  "phases": [
+    "initial_setup",
+    "evidence_preparation",
+    "deterministic_checks",
+    "review"
+  ],
+  "runs": {
+    "A": {
+      "timings_ms": {
+        "initial_setup": 5857,
+        "evidence_preparation": 14143,
+        "deterministic_checks": 27370,
+        "review": 28625,
+        "total": 75995
+      },
+      "phase_boundaries_utc": {
+        "initial_setup": {
+          "start": "2026-11-21T09:42:33.885Z",
+          "end": "2026-11-21T09:42:39.742Z"
+        },
+        "evidence_preparation": {
+          "start": "2026-11-21T09:42:39.742Z",
+          "end": "2026-11-21T09:42:53.885Z"
+        },
+        "deterministic_checks": {
+          "start": "2026-11-21T09:42:53.885Z",
+          "end": "2026-11-21T09:43:21.255Z"
+        },
+        "review": {
+          "start": "2026-11-21T09:43:21.255Z",
+          "end": "2026-11-21T09:43:49.880Z"
+        }
+      },
+      "checklist_satisfied": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5",
+        "Q6",
+        "Q7",
+        "Q8",
+        "Q9",
+        "Q10"
+      ],
+      "missing_final": []
+    },
+    "B": {
+      "timings_ms": {
+        "initial_setup": 12911,
+        "evidence_preparation": 13593,
+        "deterministic_checks": 27522,
+        "review": 11010,
+        "total": 65036
+      },
+      "phase_boundaries_utc": {
+        "initial_setup": {
+          "start": "2026-11-21T09:43:49.880Z",
+          "end": "2026-11-21T09:44:02.791Z"
+        },
+        "evidence_preparation": {
+          "start": "2026-11-21T09:44:02.791Z",
+          "end": "2026-11-21T09:44:16.384Z"
+        },
+        "deterministic_checks": {
+          "start": "2026-11-21T09:44:16.384Z",
+          "end": "2026-11-21T09:44:43.906Z"
+        },
+        "review": {
+          "start": "2026-11-21T09:44:43.906Z",
+          "end": "2026-11-21T09:44:54.916Z"
+        }
+      },
+      "checklist_satisfied": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5",
+        "Q6",
+        "Q7",
+        "Q8",
+        "Q9",
+        "Q10"
+      ],
+      "missing_final": []
+    }
+  },
+  "savings_ms": {
+    "setup": -7054,
+    "evidence_preparation": 550,
+    "deterministic_checks": -152,
+    "review": 17615,
+    "total": 10959
+  }
+}

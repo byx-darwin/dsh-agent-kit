@@ -1,0 +1,125 @@
+{
+  "case_id": "C01",
+  "method": "One-off offline analysis with existing jq, git show, JSON parsing and SHA256 operations; no product checker implemented",
+  "human_active_time": "not measured",
+  "source_record_count": 5,
+  "replay_count": 3,
+  "results": {
+    "json_objects_valid": 5,
+    "relative_seconds": [
+      0.0,
+      45.092,
+      79.374,
+      605.026
+    ],
+    "scalar_checks": {
+      "timestamps_ordered": true,
+      "same_process": true,
+      "batch_within_pending_count": true,
+      "body_within_historical_limit": true,
+      "zero_accept_and_ignore": true,
+      "pending_count_unchanged": true
+    },
+    "counts": {
+      "batch_count": 32,
+      "outbox_before": 253,
+      "outbox_after": 253,
+      "request_bytes": 12310,
+      "body_limit_bytes": 65536,
+      "accepted_count": 0,
+      "ignored_count": 0
+    },
+    "unknown_observation_fields": [
+      "collection"
+    ],
+    "source_hash_matches": 5,
+    "frozen_input_hash_matches": 4
+  },
+  "timings": [
+    {
+      "repeat": 1,
+      "total_processing_seconds": 0.04469524999149144,
+      "groups": [
+        {
+          "group": "read_and_parse_five_records",
+          "seconds": 0.025352750002639368
+        },
+        {
+          "group": "time_identity_and_scalar_comparisons",
+          "seconds": 9.549999958835542e-05
+        },
+        {
+          "group": "historical_dto_field_extraction_and_set_difference",
+          "seconds": 0.017221749993041158
+        },
+        {
+          "group": "source_and_frozen_input_hash_verification",
+          "seconds": 0.001191874995129183
+        }
+      ]
+    },
+    {
+      "repeat": 2,
+      "total_processing_seconds": 0.0391543330042623,
+      "groups": [
+        {
+          "group": "read_and_parse_five_records",
+          "seconds": 0.02138399999239482
+        },
+        {
+          "group": "time_identity_and_scalar_comparisons",
+          "seconds": 9.037498966790736e-05
+        },
+        {
+          "group": "historical_dto_field_extraction_and_set_difference",
+          "seconds": 0.016943624999839813
+        },
+        {
+          "group": "source_and_frozen_input_hash_verification",
+          "seconds": 0.0007198340026661754
+        }
+      ]
+    },
+    {
+      "repeat": 3,
+      "total_processing_seconds": 0.03288879198953509,
+      "groups": [
+        {
+          "group": "read_and_parse_five_records",
+          "seconds": 0.018444041983457282
+        },
+        {
+          "group": "time_identity_and_scalar_comparisons",
+          "seconds": 5.729100666940212e-05
+        },
+        {
+          "group": "historical_dto_field_extraction_and_set_difference",
+          "seconds": 0.013790541997877881
+        },
+        {
+          "group": "source_and_frozen_input_hash_verification",
+          "seconds": 0.0005867090076208115
+        }
+      ]
+    }
+  ],
+  "median_processing_seconds": 0.0391543330042623,
+  "minimum_processing_seconds": 0.03288879198953509,
+  "maximum_processing_seconds": 0.04469524999149144,
+  "excluded_time": [
+    "source discovery",
+    "authorization and environment confirmation",
+    "choosing correct historical revision",
+    "deciding field allowlist and redaction semantics",
+    "creating and checking these one-off analysis commands",
+    "reviewing observations and writing findings",
+    "network collection or live verification"
+  ],
+  "interpretation_limits": [
+    "same historical DTO is selected manually",
+    "count equality does not establish item identity",
+    "HTTP counts do not prove backend persistence",
+    "timing measures local processing only, not saved human time",
+    "repetition reuses same small local files; no production-scale benchmark"
+  ]
+}

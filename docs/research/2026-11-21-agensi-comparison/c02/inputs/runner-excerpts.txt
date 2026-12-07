@@ -1,0 +1,37 @@
+[Selected runtime Profile configuration excerpt]
+provider: claude-code
+deadlineMs: 120000
+maxInFlight: 2
+
+[Base harness: selected publishing semantics]
+set -euo pipefail
+publish TARGET -> POST /internal/v1/agent-events
+Request fields: event_id=TASK-C02, event_type=agent_task, reply_required=true.
+The harness used curl -fsS with the request body and discarded the response body.
+The business prompt supplied synthetic HTTP check observations. Prompt text omitted.
+
+[Follow-up runner]
+The retained invocation takes the native Profile path and calls publish for TASK-C02.
+It then calls wait_row TASK-C02 completed 350.
+
+[PostgreSQL query projection, scoped by event_id]
+SELECT json_build_object('id',event_id,'status',status,'result',result,
+  'acked',acked_at IS NOT NULL,'complete',completed_at IS NOT NULL,
+  'error',last_error,'retries',retry_count,
+  'willRetry',next_retry_at < 'infinity'::timestamptz)
+FROM agent_events WHERE event_id = target;
+
+[Polling loop excerpt]
+for i in $(seq 1 "$3"); do
+  row="$(db_row "$1")"
+  if jq -e --arg status "$2" 'select(.status==$status or (.status=="failed" and $status=="completed"))' <<< "$row" >/dev/null; then
+    printf '%s\n' "$row"
+    return
+  fi
+  sleep 0.35
+done
+db_row "$1"
+return 1
+
+[Harness assertion after polling]
+Expected status=completed, ACK, completed timestamp and an output matching the analysis schema.

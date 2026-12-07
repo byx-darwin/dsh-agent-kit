@@ -1,0 +1,7 @@
+{
+  "t_seconds": 45.092,
+  "hostname_lookup": "HOST-A resolves to local host entry",
+  "sudo_exit": 0,
+  "sudo_stderr_empty": true,
+  "same_edge_process": true
+}

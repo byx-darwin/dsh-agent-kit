@@ -1,0 +1,23 @@
+[
+  "observation_id",
+  "line_index",
+  "exit_ip",
+  "provider",
+  "status",
+  "attempted_at",
+  "observed_at",
+  "ttl_seconds",
+  "score",
+  "scale_min",
+  "scale_max",
+  "proxy",
+  "vpn",
+  "tor",
+  "abuse",
+  "error_code",
+  "quota_remaining",
+  "quota_reset_at",
+  "review",
+  "probe_id",
+  "collection_context"
+]

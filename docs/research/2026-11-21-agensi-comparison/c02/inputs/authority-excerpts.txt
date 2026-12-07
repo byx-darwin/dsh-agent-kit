@@ -1,0 +1,25 @@
+[Selected source clauses from pinned ncgo-templates commit]
+BFF: POST /internal/v1/agent-events -> PublishHandler
+BFF: GET /api/v1/agent/stream -> agent gateway
+Authority stream: claim -> send frame kind="event" and event ID.
+Frame kind="ack" -> AckAgentEvent(event_id, consumer_id).
+Frame kind="result" -> CompleteAgentEvent(event_id, consumer_id, result_json).
+Frame kind="failed" -> FailAgentEvent(event_id, consumer_id, retryable, error_message).
+A successful transition yields kind="accepted" and event ID.
+
+[ClaimAgentEvents]
+Includes status='pending', expired 'leased'/'acked', or status='failed' with next_retry_at <= now().
+Requires next_retry_at <= now(). Sets status='leased', lease owner and lease expiration.
+
+[AckAgentEvent]
+Sets acked_at=COALESCE(acked_at, now()). When reply_required=true, updates status='acked'
+and extends the lease. Checks event ID, lease owner, and current state/lease validity.
+
+[FailAgentEvent]
+Sets status='failed', retry_count=retry_count+1,
+next_retry_at to a finite backoff if retryable or infinity otherwise,
+last_error to the provided error, and clears lease owner and expiration.
+Requires matching event_id, status IN ('leased','acked'), matching lease_owner, and lease_until > now().
+
+[CompleteAgentEvent]
+Persists status='completed', result and completed_at. This is a separate transition from FailAgentEvent.
